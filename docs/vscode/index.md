@@ -6,7 +6,7 @@ editor — VS Code's native diff stays exactly as it is, and IntentumDiff annota
 !!! important "It needs the engine"
 
     The extension is a thin front end over the `intentumdiff` command. Install the engine
-    first — see [Getting started](getting-started.md). Without it the extension has nothing
+    first — see [Getting started](../getting-started.md). Without it the extension has nothing
     to talk to.
 
 ## What you see
@@ -34,7 +34,7 @@ behaviour first, then refactors, moves and content; formatting and noise stay fo
 change to open it in VS Code's own diff editor.
 
 <figure markdown>
-![Semantic Changes on the left, with groups for guardrails, behaviour, refactors, content and images; the native diff of pricing.py on the right](assets/vscode/review.png)
+![Semantic Changes on the left, with groups for guardrails, behaviour, refactors, content and images; the native diff of pricing.py on the right](../assets/vscode/review.png)
 <figcaption>Changes on the left, the native diff on the right</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ change to open it in VS Code's own diff editor.
   old name
 
 <figure markdown>
-![Python code with a line above each change, including Renamed total to order_total and Check for leftover uses](assets/vscode/codelens.png)
+![Python code with a line above each change, including Renamed total to order_total and Check for leftover uses](../assets/vscode/codelens.png)
 <figcaption>Each change says what it is, where it is</figcaption>
 </figure>
 
@@ -59,13 +59,13 @@ uses it, including files you did not touch. Imports that will fail come first. E
 see what uses it in turn.
 
 <figure markdown>
-![The Impact view listing build_invoice, a failing import in invoice.py, and Basket.summary](assets/vscode/impact.png)
+![The Impact view listing build_invoice, a failing import in invoice.py, and Basket.summary](../assets/vscode/impact.png)
 <figcaption>Impact — nobody updated the callers, so they are listed</figcaption>
 </figure>
 
 It covers Python for now, and names the changed files it did not follow. Calls it cannot resolve
 are not listed, so an empty view does not prove that nothing breaks. The same answer is
-available [on the command line](python.md#what-a-change-affects).
+available [on the command line](../python/index.md#what-a-change-affects).
 
 ### Intent Review
 
@@ -73,7 +73,7 @@ One page for the whole change: a summary in a sentence, anything protected, then
 what it does.
 
 <figure markdown>
-![Intent Review: one guardrail to resolve, two behaviour changes to review first, two refactors, one content edit and one image change](assets/vscode/intent-review.png)
+![Intent Review: one guardrail to resolve, two behaviour changes to review first, two refactors, one content edit and one image change](../assets/vscode/intent-review.png)
 <figcaption>Intent Review — where to start reading</figcaption>
 </figure>
 
@@ -83,17 +83,17 @@ what it does.
 actually do?".
 
 <figure markdown>
-![The Intent tab listing a rename, a changed signature and two behaviour changes, each with its reason](assets/vscode/intent.png)
+![The Intent tab listing a rename, a changed signature and two behaviour changes, each with its reason](../assets/vscode/intent.png)
 <figcaption>Intent — what changed, and why it was classified that way</figcaption>
 </figure>
 
 <figure markdown>
-![The Evidence tab listing the change behind each classification with its line](assets/vscode/evidence.png)
+![The Evidence tab listing the change behind each classification with its line](../assets/vscode/evidence.png)
 <figcaption>Evidence — the raw changes behind every classification, so a label can be checked</figcaption>
 </figure>
 
 <figure markdown>
-![Release notes split into behaviour changes and internal changes](assets/vscode/release-notes.png)
+![Release notes split into behaviour changes and internal changes](../assets/vscode/release-notes.png)
 <figcaption>Release notes, generated from the diff rather than the commit messages</figcaption>
 </figure>
 
@@ -104,14 +104,14 @@ listed in the Problems panel and shown in the status bar, because they are the o
 block a merge.
 
 <figure markdown>
-![A protected database host changed in deploy.yaml](assets/vscode/guardrails.png)
+![A protected database host changed in deploy.yaml](../assets/vscode/guardrails.png)
 <figcaption>Guardrails — a protected setting changed</figcaption>
 </figure>
 
 ### It follows your theme
 
 <figure markdown>
-![The same review in a light theme](assets/vscode/light-theme.png)
+![The same review in a light theme](../assets/vscode/light-theme.png)
 <figcaption>Light theme — chrome binds to your editor's colours, not a bespoke palette</figcaption>
 </figure>
 
@@ -153,5 +153,5 @@ It is designed to read correctly in Dark+, Light+ and High Contrast.
 
 ## If it does not work
 
-See [Troubleshooting](troubleshooting.md) — the usual cause is that VS Code's `PATH` does not
+See [Troubleshooting](../troubleshooting.md) — the usual cause is that VS Code's `PATH` does not
 include the environment the engine was installed into.

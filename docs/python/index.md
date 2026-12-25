@@ -6,7 +6,7 @@ pip install --pre intentumdiff-python
 
 The current version is a pre-release, so `--pre` is needed.
 
-Requires **Python ≥ 3.12**. The wheel is self-contained — see [Getting started](getting-started.md).
+Requires **Python ≥ 3.12**. The wheel is self-contained — see [Getting started](../getting-started.md).
 
 !!! note "Two names, one package"
 

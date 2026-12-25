@@ -99,7 +99,7 @@ annotations above each change rather than replacing the editor you already know.
 
 ## Where to go next
 
-- [VS Code extension](vscode.md) — what the annotations mean and how to configure them
-- [Python library and CLI](python.md) — the full API and command surface
+- [VS Code extension](vscode/index.md) — what the annotations mean and how to configure them
+- [Python library and CLI](python/index.md) — the full API and command surface
 - [How it works](concepts.md) — why the results differ from a line diff
 - [Troubleshooting](troubleshooting.md) — if any of the above did not behave as described
