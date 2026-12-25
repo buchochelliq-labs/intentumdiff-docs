@@ -34,8 +34,8 @@ theme:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
-  - VS Code extension: vscode.md
-  - Python library and CLI: python.md
+  - VS Code extension: vscode/index.md
+  - Python library and CLI: python/index.md
   - How it works: concepts.md
   - Diffing images: assets/index.md
   - Languages:

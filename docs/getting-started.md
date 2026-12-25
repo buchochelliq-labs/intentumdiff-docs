@@ -16,8 +16,10 @@ There is **one** thing to install. Everything else comes with it.
 ## 1. Install the engine
 
 ```bash
-pip install intentumdiff-python
+pip install --pre intentumdiff-python
 ```
+
+The current version is a pre-release, so `--pre` is needed.
 
 That is the whole installation. The wheel is self-contained — roughly 22 MB — and already
 includes:
@@ -57,11 +59,19 @@ for change in diff.changes:
 ```
 
 ```text
-ChangeType.ADDITION Insert -> if_statement('if_statement')
+ChangeType.ADDITION Insert -> conditional('if not name: return None')
 ```
 
 A textual diff would tell you three lines were added. IntentumDiff tells you a **guard clause
 was introduced** — which is the thing a reviewer actually needs to know.
+
+In a git repository, review everything you have changed:
+
+```bash
+intentumdiff git
+```
+
+![intentumdiff git shop/pricing.py lists a rename, a changed signature and three behaviour edits](assets/cli/review.png)
 
 ## 3. Install the VS Code extension
 
@@ -85,9 +95,11 @@ Search for **IntentumDiff** in the Extensions view, or install from the
 Once both are installed, open a diff the way you normally would. IntentumDiff adds intent
 annotations above each change rather than replacing the editor you already know.
 
+![A review in VS Code](assets/vscode/review.png)
+
 ## Where to go next
 
-- [VS Code extension](vscode.md) — what the annotations mean and how to configure them
-- [Python library and CLI](python.md) — the full API and command surface
+- [VS Code extension](vscode/index.md) — what the annotations mean and how to configure them
+- [Python library and CLI](python/index.md) — the full API and command surface
 - [How it works](concepts.md) — why the results differ from a line diff
 - [Troubleshooting](troubleshooting.md) — if any of the above did not behave as described

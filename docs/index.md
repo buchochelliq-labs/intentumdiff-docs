@@ -19,13 +19,15 @@ classifies every change by what it *does*:
 A 400-line reformat with one behavioural change inside it stops being a wall of red and green,
 and becomes one change worth reading.
 
+![A review in VS Code: changes grouped by what they do on the left, the native diff on the right](assets/vscode/review.png)
+
 ## Start here
 
 <div class="grid cards" markdown>
 
 - :material-rocket-launch: **[Getting started](getting-started.md)** — one install, then a real diff
-- :material-microsoft-visual-studio-code: **[VS Code extension](vscode.md)** — intent in the editor you already use
-- :material-language-python: **[Python library and CLI](python.md)** — the API and command surface
+- :material-microsoft-visual-studio-code: **[VS Code extension](vscode/index.md)** — intent in the editor you already use
+- :material-language-python: **[Python library and CLI](python/index.md)** — the API and command surface
 - :material-lightbulb: **[How it works](concepts.md)** — why the results differ from a line diff
 
 </div>

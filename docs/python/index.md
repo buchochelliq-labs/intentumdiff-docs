@@ -1,10 +1,12 @@
 # Python library and CLI
 
 ```bash
-pip install intentumdiff-python
+pip install --pre intentumdiff-python
 ```
 
-Requires **Python ≥ 3.12**. The wheel is self-contained — see [Getting started](getting-started.md).
+The current version is a pre-release, so `--pre` is needed.
+
+Requires **Python ≥ 3.12**. The wheel is self-contained — see [Getting started](../getting-started.md).
 
 !!! note "Two names, one package"
 
@@ -27,7 +29,7 @@ for change in diff.changes:
 ```
 
 ```text
-ChangeType.ADDITION Insert -> if_statement('if_statement')
+ChangeType.ADDITION Insert -> conditional('if not name: return None')
 ```
 
 The third argument is a **filename**, not a path that must exist. It is how the engine picks a
@@ -50,6 +52,7 @@ Both forms are equivalent.
 |---|---|
 | `file` | Diff two local files |
 | `git` | Diff files or commits in a git repository |
+| `impact` | Show what else uses the functions a git change broke (Python) |
 | `github-pr` | Parse a GitHub pull request URL into a review target |
 | `gist-diff` | Parse a GitHub Gist URL into a diff target |
 | `assets` | Perceptual diffs for non-text assets such as images |
@@ -75,11 +78,62 @@ intentumdiff file old.py new.py
 ### Inside a git repository
 
 ```bash
-intentumdiff git --help
+intentumdiff git                         # every changed file
+intentumdiff git shop/pricing.py         # one file
+intentumdiff git --old HEAD~1 --new HEAD # a commit
 ```
 
 `git` is the command most reviewers spend their time in: it compares against a ref rather than
 requiring you to materialise two files yourself.
+
+<figure markdown="0">
+  <video controls muted loop playsinline preload="metadata"
+         poster="../assets/cli/review.png"
+         style="width:100%;border-radius:6px;display:block">
+    <source src="../assets/cli/review.mp4" type="video/mp4">
+    Your browser cannot play embedded video.
+    <a href="../assets/cli/review.mp4">Download the clip</a> instead.
+  </video>
+  <figcaption>A rename, a changed signature and three behaviour edits, told apart — recorded with 0.0.3b6</figcaption>
+</figure>
+
+### Protected settings
+
+A change to something `intentumdiff.yaml` marks as protected is reported before anything else.
+
+<figure markdown="0">
+  <video controls muted loop playsinline preload="metadata"
+         poster="../assets/cli/guardrail.png"
+         style="width:100%;border-radius:6px;display:block">
+    <source src="../assets/cli/guardrail.mp4" type="video/mp4">
+    Your browser cannot play embedded video.
+    <a href="../assets/cli/guardrail.mp4">Download the clip</a> instead.
+  </video>
+  <figcaption>The database host is marked immutable in intentumdiff.yaml</figcaption>
+</figure>
+
+### What a change affects
+
+```bash
+intentumdiff impact
+```
+
+`impact` lists the code that uses what a change deleted, renamed or gave a different signature,
+including files the change did not touch. `--depth 2` adds the users of those.
+
+<figure markdown="0">
+  <video controls muted loop playsinline preload="metadata"
+         poster="../assets/cli/impact.png"
+         style="width:100%;border-radius:6px;display:block">
+    <source src="../assets/cli/impact.mp4" type="video/mp4">
+    Your browser cannot play embedded video.
+    <a href="../assets/cli/impact.mp4">Download the clip</a> instead.
+  </video>
+  <figcaption>Nobody updated the callers, so they are listed</figcaption>
+</figure>
+
+It covers Python. Calls it cannot resolve are not listed, so an empty answer does not prove that
+nothing breaks.
 
 ### The live server
 
