@@ -19,6 +19,8 @@ classifies every change by what it *does*:
 A 400-line reformat with one behavioural change inside it stops being a wall of red and green,
 and becomes one change worth reading.
 
+![A review in VS Code: changes grouped by what they do on the left, the native diff on the right](assets/vscode/review.png)
+
 ## Start here
 
 <div class="grid cards" markdown>
